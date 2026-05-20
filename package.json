@@ -5,7 +5,8 @@
   "description": "Inspire Labs — parent company of GrabOn. Premium animated brand site.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/rewrite-base-path.mjs",
+    "build:server": "next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",

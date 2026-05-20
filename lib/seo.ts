@@ -4,7 +4,14 @@ const SITE = {
   name: "Inspire Labs",
   description:
     "Inspire Labs is the AI-native parent company behind GrabOn, GrabCash, GrabShare, and RankDrive — a 360° performance marketing system for Brands.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.inspirelabs.in",
+  // Production: https://www.inspirelabs.in (set via NEXT_PUBLIC_SITE_URL on the prod host).
+  // GitHub Pages preview: https://giridhard.github.io/inspirelabs (set in deploy workflow).
+  // Local dev: falls back to localhost so links don't 404 in dev.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.DEPLOY_TARGET === "github-pages"
+      ? "https://giridhard.github.io/inspirelabs"
+      : "https://www.inspirelabs.in"),
   twitter: "@inspirelabs",
   ogImage: "/opengraph-image",
 };
