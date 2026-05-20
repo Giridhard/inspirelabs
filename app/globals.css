@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: theme("colors.canvas.line");
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    text-size-adjust: 100%;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: theme("colors.canvas.DEFAULT");
+    color: theme("colors.ink.DEFAULT");
+    font-family: theme("fontFamily.sans");
+    font-feature-settings: "ss01", "cv02";
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background: #10110d;
+    color: #FAF7F2;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #da7539;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Figma container: max-w 1440 with 96px horizontal padding on desktop.
+     Single source of truth — both .container-frame and .container-page resolve here. */
+  .container-frame,
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1440px;
+    padding-inline: clamp(20px, 6.66vw, 96px);
+  }
+
+  /* Eyebrow primitive — orange square + mono text, gap 16px, exact Figma */
+  .eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .eyebrow-pip {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #da7539;
+    flex-shrink: 0;
+  }
+  .eyebrow-text {
+    font-family: theme("fontFamily.mono");
+    font-size: 14px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: #10110d;
+    white-space: nowrap;
+  }
+  .eyebrow-text-mute {
+    color: #656a77;
+  }
+
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background-color: theme("colors.canvas.line");
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
